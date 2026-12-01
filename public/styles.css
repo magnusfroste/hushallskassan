@@ -167,3 +167,5 @@ body.skaka #kort { animation: skaka .32s; }
   #kotten { width: 38px; height: 40px; }
   .kort { min-height: 74px; }
 }
+/* Kottens horn: innehallet i spelvyn borjar under de 80 x 80 px kotten har */
+#spel { padding-top: 22px; }
