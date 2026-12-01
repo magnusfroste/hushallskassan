@@ -23,7 +23,7 @@ body { display: flex; flex-direction: column; }
 /* ---------- HUD ---------- */
 #hud {
   flex: 0 0 auto; height: 52px; display: flex; align-items: center;
-  gap: 10px; padding: 0 14px; padding-top: env(safe-area-inset-top);
+  gap: 10px; padding: 0 14px; padding-left: calc(88px + env(safe-area-inset-left)); padding-top: env(safe-area-inset-top);
   background: var(--papper); border-bottom: 2px solid var(--kant);
   font-size: 19px; font-weight: 700; color: var(--bla);
 }
