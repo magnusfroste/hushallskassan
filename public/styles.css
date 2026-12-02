@@ -100,7 +100,6 @@ body.skaka #kort { animation: skaka .32s; }
 }
 
 #botten { display: flex; align-items: center; gap: 12px; min-height: 56px; }
-#kotten { width: 52px; height: 56px; flex: 0 0 auto; }
 #aterkoppling { font-size: 19px; font-weight: 700; color: var(--bla); flex: 1; line-height: 1.25; }
 #aterkoppling.ratt { color: var(--gron); }
 #aterkoppling.fel { color: var(--rod); }
@@ -113,7 +112,6 @@ body.skaka #kort { animation: skaka .32s; }
   background: var(--papper); padding: 18px; overflow: auto;
 }
 .start-inner { max-width: 640px; text-align: left; }
-#kottenStart { width: 84px; height: 92px; float: right; margin: 0 0 4px 12px; }
 #startskarm h1 { font-size: 34px; margin: 0 0 8px; color: var(--bla); }
 .ingress { font-size: 18px; line-height: 1.45; color: var(--text); margin: 0 0 12px; }
 .sa-funkar { margin: 0 0 16px; padding-left: 20px; font-size: 17px; line-height: 1.5; color: var(--dampad); }
@@ -158,14 +156,14 @@ body.skaka #kort { animation: skaka .32s; }
   .kort .belopp { font-size: 19px; }
   #aterkoppling { font-size: 16px; }
   #visning { display: none; }
-  #kotten { width: 42px; height: 46px; }
   #startskarm h1 { font-size: 28px; }
   .ingress { font-size: 17px; }
 }
 @media (max-height: 560px) {
   #botten { min-height: 40px; }
-  #kotten { width: 38px; height: 40px; }
   .kort { min-height: 74px; }
 }
 /* Kottens horn: innehallet i spelvyn borjar under de 80 x 80 px kotten har */
 #spel { padding-top: 22px; }
+/* the revision, small at the bottom of the start screen */
+.version{font-size:.8rem;opacity:.65;margin:.8rem 0 0;text-align:center}

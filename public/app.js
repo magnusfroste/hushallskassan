@@ -20,7 +20,7 @@
     prickar: $('#prickar'), klart: $('#klart'), klartTitel: $('#klartTitel'),
     klartText: $('#klartText'), klartStjarnor: $('#klartStjarnor'),
     klartKnapp: $('#klartKnapp'), klartIgen: $('#klartIgen'), ljud: $('#ljud'),
-    framsteg: $('#framsteg'), kotten: $('#kotten'), play: $('#play')
+    framsteg: $('#framsteg'), play: $('#play')
   };
   var reducerad = false;
   try { reducerad = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -52,35 +52,6 @@
   function event(namn, varde) {
     try { if (window.skolappar && window.skolappar.event) window.skolappar.event(namn, varde); } catch (e) {}
   }
-
-  /* ---------- Kotten ---------- */
-  function kottenSvg(slag) {
-    var kunskap = {
-      glad: { ov: 0, mun: 'le' }, funderar: { ov: 1, mun: 'krok' },
-      firar: { ov: -1, mun: 'gap' }, nyfiken: { ov: -1, mun: 'o' },
-      imponerad: { ov: 0, mun: 'le' }
-    };
-    var t = kunskap[slag] || kunskap.glad;
-    var spridd = t.ov === 1 ? 4 : 0, mun = t.mun;
-    return '' +
-      '<ellipse cx="60" cy="86" rx="38" ry="42" fill="#8C5A34"/>' +
-      '<path d="M26 96 q34 -14 68 0" stroke="#6E4225" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-      '<path d="M30 78 q30 -13 60 0" stroke="#6E4225" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-      '<path d="M36 62 q24 -11 48 0" stroke="#6E4225" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-      '<path d="M44 122 q16 -7 32 0" stroke="#6E4225" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-      (slag === 'imponerad' ? '<path d="M60 34 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2z" fill="#E9B23C"/>' : '') +
-      '<circle cx="46" cy="66" r="13" fill="#FFFDF7" stroke="#3A2718" stroke-width="3"/>' +
-      '<circle cx="76" cy="66" r="13" fill="#FFFDF7" stroke="#3A2718" stroke-width="3"/>' +
-      '<circle cx="' + (46 + (slag === 'nyfiken' ? 4 : 0)) + '" cy="' + (66 + (t.ov === 1 ? 3 : 0)) + '" r="6" fill="#222"/>' +
-      '<circle cx="' + (76 + (slag === 'nyfiken' ? 4 : 0)) + '" cy="' + (66 + (t.ov === 1 ? 3 : 0)) + '" r="6" fill="#222"/>' +
-      '<path d="M33 ' + (52 - spridd) + ' q13 -7 25 ' + (t.ov > 0 ? 5 : (t.ov < 0 ? -4 : 0)) + '" stroke="#3A2718" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-      '<path d="M89 ' + (52 - spridd) + ' q-13 -7 -25 ' + (t.ov > 0 ? 5 : (t.ov < 0 ? -4 : 0)) + '" stroke="#3A2718" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-      (mun === 'le' ? '<path d="M46 86 q14 14 28 0" stroke="#3A2718" stroke-width="4.5" fill="none" stroke-linecap="round"/>' : '') +
-      (mun === 'o' ? '<ellipse cx="60" cy="88" rx="7" ry="9" fill="#3A2718"/>' : '') +
-      (mun === 'krok' ? '<path d="M47 90 q8 -7 16 1 q5 5 11 -2" stroke="#3A2718" stroke-width="4.5" fill="none" stroke-linecap="round"/>' : '') +
-      (mun === 'gap' ? '<path d="M44 82 q16 24 32 0 z" fill="#3A2718"/>' : '');
-  }
-  function sattKotten(slag) { el.kotten.innerHTML = kottenSvg(slag); }
 
   function pengar(n) { return Number(n).toLocaleString('sv-SE') + ' kr'; }
 
@@ -122,7 +93,6 @@
     el.aterkoppling.textContent = ''; el.aterkoppling.className = '';
     el.visning.textContent = ''; el.visning.className = '';
     document.body.classList.remove('skaka');
-    sattKotten('funderar');
     visaHud();
     rensaKort();
 
@@ -265,7 +235,6 @@
     S.klar = true; S.vantar = true;
     if (S.forsok === 0) { S.stjarnor += 1; S.totalt += 1; }
     el.stjarnText.textContent = S.stjarnor;
-    sattKotten('firar');
     el.aterkoppling.textContent = 'Rätt!';
     el.aterkoppling.className = 'ratt';
     el.visning.textContent = u.forklaring || '';
@@ -300,7 +269,6 @@
         ' stjärnor på hela rundan.';
       el.klartKnapp.textContent = 'Spela igen från nivå 1';
     }
-    sattKotten('firar');
     event('round_done', 100);
     event('level', S.niva);
     blipp(660, 'triangle', 0.16); setTimeout(function () { blipp(880, 'triangle', 0.16); }, 150);
@@ -316,7 +284,6 @@
     el.start.hidden = true;
     event('level', n);
     event('round_start');
-    sattKotten('glad');
     visaUppgift();
     tala('Nivå ' + n + '. ' + BANK.nivaer[n - 1].namn + '. ' + BANK.nivaer[n - 1].intro);
   }
@@ -346,7 +313,4 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { if (S.klar) { e.preventDefault(); nasta(); } }
   });
-
-  el.kotten.innerHTML = kottenSvg('glad');
-  document.getElementById('kottenStart').innerHTML = kottenSvg('glad');
 })();
