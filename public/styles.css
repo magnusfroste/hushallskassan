@@ -146,7 +146,10 @@ body.skaka #kort { animation: skaka .32s; }
 }
 
 @media (max-width: 520px) {
-  #hud { height: 48px; font-size: 17px; }
+  #hud { height: auto; min-height: 48px; font-size: 17px; gap: 8px; padding-right: 10px; }
+  /* the level name may need two lines beside the dots: let the bar grow instead of cutting it */
+  #nivaText { font-size: 14px; line-height: 1.15; }
+  #prickar { gap: 4px; }
   #spel { padding: 6px 10px 8px; gap: 6px; }
   .bokrad { font-size: 15px; }
   #saldoTal { font-size: 22px; }
