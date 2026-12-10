@@ -92,6 +92,7 @@
     S.val = []; S.forsok = 0; S.klar = false; S.vantar = false; S.hint = false; S.tok++;
     el.aterkoppling.textContent = ''; el.aterkoppling.className = '';
     el.visning.textContent = ''; el.visning.className = '';
+    $('#nastarad').hidden = true;
     document.body.classList.remove('skaka');
     visaHud();
     rensaKort();
@@ -240,8 +241,13 @@
     el.visning.textContent = u.forklaring || '';
     blipp(660, 'triangle', 0.14); setTimeout(function () { blipp(880, 'triangle', 0.18); }, 120);
     tala(u.forklaring || 'Rätt!');
-    var tok = S.tok;
-    setTimeout(function () { if (S.klar && tok === S.tok) nasta(); }, 3600);
+    visaNasta();
+  }
+
+  /* Nästa: rösten får läsa klart förklaringen tills eleven trycker. Ingen klocka går vidare. */
+  function visaNasta() {
+    $('#nastarad').hidden = false;
+    $('#nasta').scrollIntoView({ block: 'nearest' });
   }
 
   function nasta() {
@@ -298,12 +304,12 @@
     else startNiva(1);
   });
   el.klartIgen.addEventListener('click', function () { startNiva(S.niva); });
+  $('#nasta').addEventListener('click', nasta);
   el.ljud.addEventListener('click', function () {
     S.ljud = !S.ljud;
     el.ljud.textContent = S.ljud ? '🔊' : '🔇';
     el.ljud.setAttribute('aria-pressed', S.ljud ? 'true' : 'false');
     el.ljud.setAttribute('aria-label', S.ljud ? 'Stäng av ljudet' : 'Sätt på ljudet');
-    try { if (!S.ljud) window.__rostStop && window.__rostStop(); } catch (e) {}
     try { if (!S.ljud) if (window.__rostStopp) window.__rostStopp(); } catch (e) {}
     if (!S.ljud) event('sound_off');
   });
